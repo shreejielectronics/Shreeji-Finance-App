@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreeji Finance</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #0756a3;
+  padding: 25px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+input {
+  background: white;
+  border: 1px solid #ccc;
+}
+button {
+  background: #087cf0;
+  color: white;
+  border: none;
+}
+.card {
+  background: #1d293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Shreeji Finance</h1>
+<p>Customer EMI Management</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Add Customer</h2>
+<input id="name" placeholder="Customer Name">
+<input id="mobile" placeholder="Mobile Number">
+<input id="amount" type="number" placeholder="Total Amount">
+<input id="emi" type="number" placeholder="Monthly EMI">
+<input id="date" type="date">
+<button onclick="addCustomer()">Save Customer</button>
+</div>
+
+<div class="card">
+<h2>Customer List</h2>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+function addCustomer() {
+  let name = document.getElementById("name").value;
+  let mobile = document.getElementById("mobile").value;
+  let amount = document.getElementById("amount").value;
+  let emi = document.getElementById("emi").value;
+  let date = document.getElementById("date").value;
+
+  if (!name || !mobile || !amount || !emi || !date) {
+    alert("Please fill all details");
+    return;
+  }
+
+  let customer = {name, mobile, amount, emi, date};
+  let data = JSON.parse(localStorage.getItem("customers") || "[]");
+  data.push(customer);
+  localStorage.setItem("customers", JSON.stringify(data));
+  showCustomers();
+  alert("Customer Saved!");
+}
+
+function showCustomers() {
+  let data = JSON.parse(localStorage.getItem("customers") || "[]");
+  document.getElementById("list").innerHTML = data.map(c =>
+    `<div class="card">
+    <b>${c.name}</b><br>
+    Mobile: ${c.mobile}<br>
+    Amount: ₹${c.amount}<br>
+    EMI: ₹${c.emi}<br>
+    Date: ${c.date}
+    </div>`
+  ).join("");
+}
+showCustomers();
+</script>
+
+</body>
+</html>
